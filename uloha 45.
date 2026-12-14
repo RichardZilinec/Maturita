@@ -1,0 +1,51 @@
+subor = open("ucenie_sa_slovicok.txt", "r", encoding="utf-8")
+
+slovenske_slova = []
+anglicke_slova = []
+
+for riadok in subor:
+    sk_slovo = riadok.strip()
+    if sk_slovo == "":
+        continue
+
+    druhy_riadok = subor.readline()
+    en_slovo = druhy_riadok.strip()
+
+    slovenske_slova.append(sk_slovo)
+    anglicke_slova.append(en_slovo)
+
+subor.close()
+
+jazyk = input("Tvoja voľba (sk/en): ").strip()
+
+na_skusanie = []
+i = 0
+while i < len(slovenske_slova):
+    na_skusanie.append(i)
+    i = i + 1
+
+nespravne_odpovede = 0
+
+while len(na_skusanie) > 0:
+    zostavajuce_po_kole = []
+
+    for index in na_skusanie:
+        if jazyk == "sk":
+            zadane_slovo = slovenske_slova[index]
+            spravna_odpoved = anglicke_slova[index]
+        else:
+            zadane_slovo = anglicke_slova[index]
+            spravna_odpoved = slovenske_slova[index]
+
+        odpoved = input("Prelož slovo '" + zadane_slovo + "': ").strip()
+
+        if odpoved == spravna_odpoved:
+            print("Správne!")
+        else:
+            print("Nesprávne! Správna odpoveď je: " + spravna_odpoved)
+            nespravne_odpovede = nespravne_odpovede + 1
+            zostavajuce_po_kole.append(index)
+
+    na_skusanie = zostavajuce_po_kole
+
+print("Počet nesprávnych odpovedí:", nespravne_odpovede)
