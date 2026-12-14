@@ -1,0 +1,80 @@
+import random
+
+subor = open("obesenec.txt", "r", encoding="utf-8")
+slova = []
+
+for riadok in subor:
+    slovo = riadok.strip()
+    if slovo != "":
+        slova.append(slovo)
+
+subor.close()
+
+index_slova = random.randint(0, len(slova) - 1)
+hadane_slovo = slova[index_slova]
+
+aktualny_stav = []
+i = 0
+while i < len(hadane_slovo):
+    aktualny_stav.append(".")
+    i = i + 1
+
+max_chyb = 10
+pocet_chyb = 0
+hadane_pismena = []
+
+print("Môžeš urobiť maximálne", max_chyb, "zlých pokusov.")
+
+while pocet_chyb < max_chyb:
+    zobrazenie = ""
+    j = 0
+    while j < len(aktualny_stav):
+        zobrazenie = zobrazenie + aktualny_stav[j]
+        j = j + 1
+
+    print("\nSlovo:", zobrazenie)
+    print("Zlé pokusy:", pocet_chyb, "/", max_chyb)
+
+    if "." not in aktualny_stav:
+        print("Gratulujem! Uhádol si celé slovo:", hadane_slovo)
+        break
+
+    tip = input("Hádaj písmeno: ").strip().lower()
+
+    if len(tip) != 1:
+        print("Zadaj prosím práve jedno písmeno.")
+        continue
+
+    if tip in hadane_pismena:
+        print("Toto písmeno si už hádal, skús iné.")
+        continue
+
+    hadane_pismena.append(tip)
+
+    nasiel_sa = False
+    k = 0
+    while k < len(hadane_slovo):
+        if hadane_slovo[k] == tip:
+            aktualny_stav[k] = tip
+            nasiel_sa = True
+        k = k + 1
+
+    if nasiel_sa:
+        print("Správne! Písmeno '" + tip + "' je v slove.")
+    else:
+        pocet_chyb = pocet_chyb + 1
+        print("Nesprávne! Písmeno '" + tip + "' v slove nie je.")
+
+    if "." not in aktualny_stav:
+        zobrazenie = ""
+        j = 0
+        while j < len(aktualny_stav):
+            zobrazenie = zobrazenie + aktualny_stav[j]
+            j = j + 1
+        print("\nSlovo:", zobrazenie)
+        print("Gratulujem! Uhádol si celé slovo:", hadane_slovo)
+        break
+
+if "." in aktualny_stav:
+    print("\nŽiaľ, neuspel si. Minul si všetkých 10 pokusov.")
+    print("Hádané slovo bolo:", hadane_slovo)
