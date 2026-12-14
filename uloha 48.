@@ -1,0 +1,71 @@
+import random
+
+priklady = []
+i = 0
+while i < 10:
+    a = random.randint(0, 10)
+    b = random.randint(0, 10)
+    if a * b <= 100:
+        vysledok = a * b
+        priklad = [a, b, vysledok, False]
+        priklady.append(priklad)
+        i = i + 1
+
+subor = open("nasobilka_vystup.txt", "w", encoding="utf-8")
+j = 0
+while j < len(priklady):
+    p = priklady[j]
+    riadok = str(p[0]) + " * " + str(p[1]) + " = " + str(p[2]) + "\n"
+    subor.write(riadok)
+    j = j + 1
+subor.close()
+
+fronta = []
+k = 0
+while k < len(priklady):
+    fronta.append(k)
+    k = k + 1
+
+body = 0
+
+while len(fronta) > 0:
+    index = fronta[0]
+    nova_fronta = []
+    m = 1
+    while m < len(fronta):
+        nova_fronta.append(fronta[m])
+        m = m + 1
+    fronta = nova_fronta
+
+    a = priklady[index][0]
+    b = priklady[index][1]
+    spravny_vysledok = priklady[index][2]
+    uz_bola_chyba = priklady[index][3]
+
+    odpoved_text = input("Koľko je " + str(a) + " * " + str(b) + "? ").strip()
+
+    je_cislo = True
+    if len(odpoved_text) == 0:
+        je_cislo = False
+    else:
+        n = 0
+        while n < len(odpoved_text):
+            if not ("0" <= odpoved_text[n] <= "9"):
+                je_cislo = False
+            n = n + 1
+
+    if je_cislo:
+        odpoved = int(odpoved_text)
+    else:
+        odpoved = -1
+
+    if odpoved == spravny_vysledok:
+        print("Správne!")
+        if not uz_bola_chyba:
+            body = body + 1
+    else:
+        print("Nesprávne! Skúsime to neskôr znova.")
+        priklady[index][3] = True
+        fronta.append(index)
+
+print("Počet získaných bodov:", body, "z 10")
